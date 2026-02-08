@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: iiq-config-task
+  namespace: iiq
+data:
+  iiq.properties: |
+    # === IIQ 8.5 (TASK) ===
+    jdbc.url=jdbc:mysql://mysql.iiq.svc.cluster.local:3306/identityiq?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true
+    jdbc.username=iiq
+    jdbc.password=iiqpass123
+
+    # Put task-node specific properties here if your current deployment uses any.
+    # Example: task server flags, scheduler tuning, etc. (depends on your setup)

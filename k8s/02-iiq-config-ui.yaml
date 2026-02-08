@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: iiq-config-ui
+  namespace: iiq
+data:
+  iiq.properties: |
+    # === IIQ 8.5 (UI) ===
+    jdbc.url=jdbc:mysql://mysql.iiq.svc.cluster.local:3306/identityiq?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true
+    jdbc.username=iiq
+    jdbc.password=iiqpass123
+
+    # Optional: some installs use these keys instead; keep if your existing file does.
+    # jndiDataSource=...
+    # java.naming.factory.initial=...
+
+    # You can add your UI-specific flags here if you use them.
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: iiq-secret
+  namespace: iiq
+type: Opaque
+stringData:
+  # Keeping a placeholder here; for now the example iiq.properties includes password.
+  # Later we can remove password from ConfigMap and use env + templating.
+  JDBC_PASSWORD: iiqpass123

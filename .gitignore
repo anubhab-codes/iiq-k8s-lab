@@ -3,8 +3,9 @@ docker/assets/identityiq.war
 docker/assets/*.jar
 docker/assets/license*.xml
 *.lic
+*.zip
 
-# Tooling
+# Tooling / OS
 .DS_Store
 .vscode/
 .idea/
