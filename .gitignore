@@ -1,0 +1,10 @@
+# Vendor / confidential (do NOT commit)
+docker/assets/identityiq.war
+docker/assets/*.jar
+docker/assets/license*.xml
+*.lic
+
+# Tooling
+.DS_Store
+.vscode/
+.idea/
